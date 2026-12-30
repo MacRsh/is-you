@@ -20,6 +20,22 @@ node dist/index.js --update
 
 最后一步预下载数据，可省略。MCP 客户端会自行启动服务，保留标准输出供协议使用。
 
+### ChatGPT 桌面端（本地 Codex 环境）
+
+若客户端提供 **Settings → MCP servers → Add server**，选择 **STDIO**，名称填 `is-you`，命令填 `node`，参数填构建后的 `dist/index.js` 绝对路径。也可以在 `~/.codex/config.toml` 添加以下配置，替换示例路径：
+
+```toml
+[mcp_servers.is-you]
+command = "node"
+args = ["D:/tools/is-you/dist/index.js"]
+```
+
+在支持本地工具的会话中输入 `/mcp` 查看连接，然后说「用 is-you 的 probe 出题，自己直接作答，再调用 analyze」。检测针对实际作答的会话。普通网页聊天和仅支持远程插件的客户端无法直接启动这个本地程序。本项目目前仅提供 stdio。
+
+[OpenAI 桌面端 MCP 配置](https://developers.openai.com/codex/mcp) · [远程插件接入要求](https://help.openai.com/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)
+
+### 其他本地 MCP 客户端
+
 将下面的绝对路径改为本机路径。Windows 可写 `D:/tools/is-you/dist/index.js`。
 
 ```json
@@ -81,3 +97,7 @@ OpenCode 用 `/服务名:提示词名` 展示用户命令，用 `服务名_工�
 ## 验证
 
 `npm test` 编译 TypeScript 并执行离线测试。设置环境变量 `IS_YOU_LIVE=1` 后执行同一命令，额外从上游下载参考库，在临时目录验证更新、失败恢复和离线评分。合成样本仅用于测试程序行为。
+
+## 许可证
+
+本仓库代码采用 [MIT](LICENSE) 许可证。第三方依赖和独立下载的指纹数据遵循各自的许可条款。

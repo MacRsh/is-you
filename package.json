@@ -4,6 +4,7 @@
   "description": "Local model fingerprint checks for MCP clients",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "engines": { "node": ">=22.15.0" },
   "bin": { "is-you": "./dist/index.js" },
   "scripts": {
