@@ -1,0 +1,23 @@
+{
+  "name": "is-it-really-you",
+  "version": "0.1.0",
+  "description": "Local model fingerprint checks for MCP clients",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.15.0" },
+  "bin": { "iiry": "./dist/index.js" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "lmfpd-sdk": "0.4.0",
+    "zod": "4.6.7"
+  }
+}
