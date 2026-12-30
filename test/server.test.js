@@ -28,7 +28,12 @@ test('stdio: discovery, prompts, offline mode and input checks', async t => {
   const c = await connect(t, await fixture(t));
   assert.equal(c.getServerVersion().name, 'is-you');
   assert.deepEqual((await c.listTools()).tools.map(tool => tool.name).sort(), ['analyze', 'probe', 'status', 'update']);
-  assert.match((await c.getPrompt({ name: 'check' })).messages[0].content.text, /probe/);
+  const names = (await c.listPrompts()).prompts.map(p => p.name).sort();
+  assert.deepEqual(names, ['analyze', 'check', 'probe', 'status', 'update']);
+  for (const name of names) {
+    const text = (await c.getPrompt({ name })).messages[0].content.text;
+    assert.match(text, name === 'check' ? /probe.*analyze/s : new RegExp(name));
+  }
   const call = (name, args = {}) => c.callTool({ name, arguments: args });
   assert.equal((await call('status')).structuredContent.ready, false);
   assert.equal((await call('update')).isError, true);

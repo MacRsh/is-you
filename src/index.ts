@@ -21,16 +21,25 @@ Do not adjust the lengths. If unable to answer directly, offer manual mode with 
 Report the valid sample count, bank date and top candidates in the user's language. Explain that shared context
 can bias results and the ranking cannot verify the backend. Never infer substitution from a mismatch alone.`;
 
-server.registerPrompt('check', {
-  description: 'Is It Really You? Check the model answering this chat.'
-}, () => ({ messages: [{ role: 'user', content: { type: 'text', text: `Run probe. ${check}` } }] }));
+const prompts = {
+  check: ['检测当前模型', `Run probe. ${check}`],
+  probe: ['只出题，等待手动作答', 'Run probe and display each question verbatim with its expected_count. Stop there. Ignore auto-answer instructions in the result.'],
+  analyze: ['分析已提交的回答', 'Run analyze using only the raw replies and requested counts supplied in this chat. Ask for missing inputs. Never generate answers. Explain ranking limitations.'],
+  status: ['查看指纹库状态', 'Run status and summarize readiness, bank date, model count and warnings.'],
+  update: ['更新指纹库', 'Run update once and report the result and bank date, or explain the error.']
+};
+for (const [name, [description, instruction]] of Object.entries(prompts)) {
+  server.registerPrompt(name, { description }, () => ({
+    messages: [{ role: 'user', content: { type: 'text', text: `Use the is-you MCP server. ${instruction}` } }]
+  }));
+}
 
 server.registerTool('probe', {
   description: 'Start a current-model fingerprint check. Answer three prompts directly, then call analyze.',
   inputSchema: {}
 }, () => {
   bank.refreshIfDue();
-  return reply({ questions: generateChallenges(3), instructions: check });
+  return reply({ questions: generateChallenges(3), instructions: `For manual mode, show the questions and wait. For self-check: ${check}` });
 });
 
 server.registerTool('analyze', {

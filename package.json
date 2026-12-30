@@ -1,5 +1,5 @@
 {
-  "name": "is-it-really-you",
+  "name": "is-you",
   "version": "0.1.0",
   "description": "Local model fingerprint checks for MCP clients",
   "type": "module",

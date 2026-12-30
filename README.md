@@ -1,4 +1,4 @@
-# Is It Really You?
+# is-you
 
 > 你说你是那个模型。来，随手写几个数。
 
@@ -11,8 +11,8 @@
 使用 Node.js 22.15+（推荐 24 LTS）和 npm。当前从源码运行。
 
 ```sh
-git clone https://github.com/MacRsh/is-it-really-you.git
-cd is-it-really-you
+git clone https://github.com/MacRsh/is-you.git
+cd is-you
 npm ci --ignore-scripts
 npm run build
 node dist/index.js --update
@@ -20,14 +20,14 @@ node dist/index.js --update
 
 最后一步预下载数据，可省略。MCP 客户端会自行启动服务，保留标准输出供协议使用。
 
-将下面的绝对路径改为本机路径。Windows 可写 `D:/tools/is-it-really-you/dist/index.js`。
+将下面的绝对路径改为本机路径。Windows 可写 `D:/tools/is-you/dist/index.js`。
 
 ```json
 {
   "mcpServers": {
     "is-you": {
       "command": "node",
-      "args": ["/absolute/path/is-it-really-you/dist/index.js"]
+      "args": ["/absolute/path/is-you/dist/index.js"]
     }
   }
 }
@@ -42,7 +42,7 @@ OpenCode V2 的 `opencode.json` 配置：
     "servers": {
       "is-you": {
         "type": "local",
-        "command": ["node", "/absolute/path/is-it-really-you/dist/index.js"],
+        "command": ["node", "/absolute/path/is-you/dist/index.js"],
         "protocol": "legacy",
         "codemode": false
       }
@@ -57,12 +57,17 @@ OpenCode V2 的 `opencode.json` 配置：
 
 > 用 is-you 检测当前模型。调用 probe，自己直接答三题，不用代码或随机数工具。将原始回答一起交给 analyze，告诉我证据是否充分以及前三名。
 
-| 工具 | 说明 |
-|---|---|
-| `probe` | 返回三道不同长度的挑战题。 |
-| `analyze` | 一次传入 `answers` 数组，每项是 `{ "expected_count": 300, "text": "原始回答" }`。`top` 默认 5。 |
-| `status` | 查看库版本、检查时间、错误；传 `list_models: true` 列出型号。 |
-| `update` | 立即检查上游，返回 `installed` 或 `unchanged`。 |
+OpenCode 用 `/服务名:提示词名` 展示用户命令，用 `服务名_工具名` 标记模型调用的工具。其他客户端的显示方式可能不同。
+
+| 用户命令 | OpenCode 工具 | 用途 |
+|---|---|---|
+| `/is-you:check` | `is-you_probe` → `is-you_analyze` | 当前模型依次出题、作答、提交评分。 |
+| `/is-you:probe` | `is-you_probe` | 只展示三道题，等待手动作答。 |
+| `/is-you:analyze` | `is-you_analyze` | 分析本次对话中已提交的原始回答。 |
+| `/is-you:status` | `is-you_status` | 查看库版本、检查时间和错误；工具传 `list_models: true` 可列出型号。 |
+| `/is-you:update` | `is-you_update` | 立即检查上游，返回 `installed` 或 `unchanged`。 |
+
+直接调用 `analyze` 时一次传入 `answers` 数组，每项是 `{ "expected_count": 300, "text": "原始回答" }`。`top` 默认 5。
 
 手动复测：请客户端只展示 `probe` 的题目，用同一型号和设置分别开三个新对话。按原顺序提交回答，保留题目指定的数量，无需补数。`analyze` 不跨调用累计回答。`partial` 仅有部分有效样本，`unscorable` 有效数字不足，`not_model` 表示序列形态异常。`scored` 提供完整排名，概率是库内相对值。
 
