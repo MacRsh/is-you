@@ -8,7 +8,26 @@
 
 ## 安装
 
-使用 Node.js 22.15+（推荐 24 LTS）和 npm。当前从源码运行。
+### Windows x64 免安装包
+
+从 [GitHub Releases](https://github.com/MacRsh/is-you/releases/latest) 下载 `is-you-windows-x64.zip`，完整解压。内含 Node.js、编译好的程序和运行依赖。双击 `setup.cmd` 可预下载指纹库，并显示本机配置路径。首次获取指纹库需要联网。
+
+例如解压到 `D:\Tools\is-you` 后，在 MCP 客户端选择 STDIO，命令填 `D:\Tools\is-you\node.exe`，参数填 `D:\Tools\is-you\dist\index.js`。路径按实际位置修改。无需安装 Node.js、编译或手动保持终端打开。
+
+```json
+{
+  "mcpServers": {
+    "is-you": {
+      "command": "D:/Tools/is-you/node.exe",
+      "args": ["D:/Tools/is-you/dist/index.js"]
+    }
+  }
+}
+```
+
+### 从源码安装
+
+使用 Node.js 22.15+（推荐 24 LTS）和 npm。
 
 ```sh
 git clone https://github.com/MacRsh/is-you.git
