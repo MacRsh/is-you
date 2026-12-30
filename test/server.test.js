@@ -9,7 +9,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { Bank } from '../dist/bank.js';
 
 async function fixture(t) {
-  const dir = await mkdtemp(join(tmpdir(), 'iiry-'));
+  const dir = await mkdtemp(join(tmpdir(), 'is-you-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   return dir;
 }
@@ -18,7 +18,7 @@ async function connect(t, dir) {
   const client = new Client({ name: 'test', version: '1' });
   await client.connect(new StdioClientTransport({
     command: process.execPath, args: ['dist/index.js'],
-    env: { ...process.env, IIRY_OFFLINE: '1', IIRY_DATA_DIR: dir }
+    env: { ...process.env, IS_YOU_OFFLINE: '1', IS_YOU_DATA_DIR: dir }
   }));
   t.after(() => client.close());
   return client;
@@ -26,6 +26,7 @@ async function connect(t, dir) {
 
 test('stdio: discovery, prompts, offline mode and input checks', async t => {
   const c = await connect(t, await fixture(t));
+  assert.equal(c.getServerVersion().name, 'is-you');
   assert.deepEqual((await c.listTools()).tools.map(tool => tool.name).sort(), ['analyze', 'probe', 'status', 'update']);
   assert.match((await c.getPrompt({ name: 'check' })).messages[0].content.text, /probe/);
   const call = (name, args = {}) => c.callTool({ name, arguments: args });
@@ -58,7 +59,7 @@ test('reject invalid detector before activation', async t => {
 });
 
 test('live install, unchanged bank, failure recovery and offline scoring', {
-  skip: process.env.IIRY_LIVE !== '1'
+  skip: process.env.IS_YOU_LIVE !== '1'
 }, async t => {
   const dir = await fixture(t);
   const bank = new Bank(dir, false);

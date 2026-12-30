@@ -80,7 +80,7 @@ export class Bank {
   }
 
   update() {
-    if (this.offline) return Promise.reject(Error('IIRY_OFFLINE=1: updates disabled'));
+    if (this.offline) return Promise.reject(Error('IS_YOU_OFFLINE=1: updates disabled'));
     return this.pending ??= this.sync().then(result => {
       this.warning = undefined;
       return result;

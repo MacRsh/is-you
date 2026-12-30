@@ -7,10 +7,10 @@ import { generateChallenges, parseNumbers } from 'lmfpd-sdk';
 import { z } from 'zod';
 import { Bank } from './bank.js';
 
-const root = resolve(process.env.IIRY_DATA_DIR || join(homedir(), '.iiry'));
-const bank = new Bank(root, process.env.IIRY_OFFLINE === '1');
+const root = resolve(process.env.IS_YOU_DATA_DIR || join(homedir(), '.is-you'));
+const bank = new Bank(root, process.env.IS_YOU_OFFLINE === '1');
 const version = '0.1.0';
-const server = new McpServer({ name: 'is-it-really-you', version });
+const server = new McpServer({ name: 'is-you', version });
 const reply = (data: Record<string, unknown>) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(data) }],
   structuredContent: data

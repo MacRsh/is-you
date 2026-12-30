@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "engines": { "node": ">=22.15.0" },
-  "bin": { "iiry": "./dist/index.js" },
+  "bin": { "is-you": "./dist/index.js" },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
